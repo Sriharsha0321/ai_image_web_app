@@ -1,0 +1,43 @@
+<section class="page-header-box">
+  <p class="eyebrow">History</p>
+  <h1>Saved classification records</h1>
+  <p class="subcopy">Latest 20 records stored in the application database.</p>
+</section>
+
+<section class="history-toolbar">
+  <div>
+    <label for="searchTerm">Search records</label>
+    <input id="searchTerm" type="text" [(ngModel)]="searchTerm" placeholder="Search by file name or prediction" />
+  </div>
+  <article>
+    <strong>{{ history.length }}</strong>
+    <span>Total loaded records</span>
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <h2 class="section-title-box">Classification results</h2>
+  </div>
+
+  <p class="status" *ngIf="loading">Loading history...</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="history-list" *ngIf="!loading && filteredHistory().length">
+    <article class="history-card" *ngFor="let item of filteredHistory()">
+      <img [src]="imageUrlFor(item)" [alt]="item.originalName" />
+      <div class="history-meta">
+        <h3>{{ item.topPrediction.label }}</h3>
+        <p>{{ item.originalName }}</p>
+        <span><strong>Total objects:</strong> {{ totalObjects(item) }}</span>
+        <span><strong>Detected:</strong> {{ detectionSummary(item) }}</span>
+        <span>{{ confidenceLabel(item.topPrediction.probability) }} confidence</span>
+        <time>{{ item.createdAt | date: 'medium' }}</time>
+      </div>
+    </article>
+  </div>
+
+  <p class="status" *ngIf="!loading && !filteredHistory().length && !errorMessage">
+    No matching records found. Try another search term or upload a new image from the Classify page.
+  </p>
+</section>

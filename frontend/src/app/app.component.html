@@ -1,0 +1,46 @@
+<div class="app-shell">
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand-group">
+        <img class="logo-badge" src="project-logo.svg" alt="Project logo" />
+        <div class="brand-copy">
+          <a class="brand" routerLink="/">AI Image Classification Web Application</a>
+          <p *ngIf="user$ | async as user; else guestCopy">Welcome, {{ user.name }}</p>
+          <ng-template #guestCopy>
+            <p>Welcome, guest</p>
+          </ng-template>
+        </div>
+      </div>
+      <div class="header-actions" *ngIf="user$ | async as user; else guestActions">
+        <span class="user-chip">{{ user.name }}</span>
+        <button class="header-action" type="button" (click)="logout()">Logout</button>
+      </div>
+      <ng-template #guestActions>
+        <div class="header-actions">
+          <a class="header-link" routerLink="/signin">Sign in</a>
+          <a class="header-action link-button" routerLink="/signup">Sign up</a>
+        </div>
+      </ng-template>
+    </div>
+    <div class="header-nav-row">
+      <nav class="nav-links">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a routerLink="/classify" routerLinkActive="active">Classify</a>
+        <a routerLink="/history" routerLinkActive="active">History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <router-outlet />
+  </main>
+
+  <footer class="site-footer">
+    <p>AI Image Classification Web Application</p>
+    <div class="footer-links">
+      <a routerLink="/">Home</a>
+      <a routerLink="/classify">Classify</a>
+      <a routerLink="/history">History</a>
+    </div>
+  </footer>
+</div>

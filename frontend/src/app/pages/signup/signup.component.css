@@ -1,0 +1,82 @@
+.auth-wrap {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 240px);
+  padding: 40px 16px;
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  padding: 32px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #deeadf;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.05);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #4f8d43;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1,
+p {
+  margin-top: 0;
+}
+
+.subcopy,
+.switch-copy {
+  color: #5d7465;
+}
+
+label {
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: 600;
+  color: #20422a;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cadacb;
+  border-radius: 8px;
+  background: #fbfefb;
+}
+
+button {
+  width: 100%;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #4f8d43;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.error {
+  margin: 14px 0 0;
+  color: #c62828;
+}
+
+.switch-copy {
+  margin: 16px 0 0;
+}
+
+.switch-copy a {
+  color: #4f8d43;
+  font-weight: 700;
+  text-decoration: none;
+}
+

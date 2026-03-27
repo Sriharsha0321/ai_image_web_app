@@ -1,0 +1,22 @@
+<section class="auth-wrap">
+  <form class="auth-card" (ngSubmit)="submit()">
+    <p class="eyebrow">Create Account</p>
+    <h1>Sign up</h1>
+    <p class="subcopy">Create your account to save image classifications and access your own history.</p>
+
+    <label for="signup-name">Name</label>
+    <input id="signup-name" name="name" type="text" [(ngModel)]="name" />
+
+    <label for="signup-email">Email</label>
+    <input id="signup-email" name="email" type="email" [(ngModel)]="email" />
+
+    <label for="signup-password">Password</label>
+    <input id="signup-password" name="password" type="password" [(ngModel)]="password" />
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <button type="submit" [disabled]="loading">{{ loading ? 'Creating account...' : 'Sign up' }}</button>
+    <p class="switch-copy">Already have an account? <a routerLink="/signin">Sign in</a></p>
+  </form>
+</section>
+

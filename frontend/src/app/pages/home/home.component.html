@@ -1,0 +1,74 @@
+<section class="page-header-box">
+  <div class="hero-copy">
+    <p class="eyebrow">Image Classification Web Application</p>
+    <h1>Classify images, review confidence scores, and keep a simple history of previous results.</h1>
+    <p class="hero-text">
+      This project uses Angular for the frontend, Express and MongoDB for persistence, and
+      MobileNet in the browser for image classification.
+    </p>
+    <div class="actions">
+      <a routerLink="/classify">Start Classification</a>
+      <a routerLink="/history" class="secondary">View History</a>
+    </div>
+  </div>
+</section>
+
+<section class="overview-section">
+  <article>
+    <h2 class="section-title-box">Home</h2>
+    <p>Project overview and quick access to the main features.</p>
+  </article>
+  <article>
+    <h2 class="section-title-box">Classify</h2>
+    <p>Upload an image, preview it, and get MobileNet predictions.</p>
+  </article>
+  <article>
+    <h2 class="section-title-box">History</h2>
+    <p>Review the latest stored image classification records from MongoDB.</p>
+  </article>
+</section>
+
+<section class="feature-section">
+  <div class="section-heading">
+    <p class="eyebrow">Capabilities</p>
+    <h2>Main features</h2>
+  </div>
+  <div class="feature-grid">
+    <article>
+      <h3 class="section-title-box">Client-side AI inference</h3>
+      <p>The image model runs directly in the browser to avoid backend native TensorFlow install complexity.</p>
+    </article>
+    <article>
+      <h3 class="section-title-box">Separated task flow</h3>
+      <p>Users can browse the site, classify new images, and inspect history across dedicated routes.</p>
+    </article>
+    <article>
+      <h3 class="section-title-box">Persistent records</h3>
+      <p>Each image result is sent to the backend and stored in MongoDB for later review.</p>
+    </article>
+  </div>
+</section>
+
+<section class="workflow-section">
+  <div class="section-heading">
+    <p class="eyebrow">Workflow</p>
+    <h2>How it works</h2>
+  </div>
+  <div class="workflow-steps">
+    <article>
+      <span>01</span>
+      <h3 class="section-title-box">Upload image</h3>
+      <p>Select or drag an image from the classify page.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h3 class="section-title-box">Run MobileNet</h3>
+      <p>The browser predicts the most likely categories and confidence values.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h3 class="section-title-box">Save history</h3>
+      <p>The backend stores image metadata and predictions for future access.</p>
+    </article>
+  </div>
+</section>
